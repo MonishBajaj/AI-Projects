@@ -1,17 +1,18 @@
- Pharma Financial Analysis Dashboard
+# CustomerInsight.AI
 
 A Streamlit dashboard that downloads SEC 10-K filings for four large pharma companies, extracts financial tables, indexes the content into a vector store, and answers natural language questions with citations traced back to the source filing.
 
-Companies
+## Companies
 
 I chose Pfizer (PFE), Eli Lilly (LLY), AbbVie (ABBV), and Johnson & Johnson (JNJ) because each company tells a different financial story over the same period. Pfizer saw revenue fall sharply after COVID vaccine demand collapsed. Lilly grew rapidly on GLP-1 drug sales. AbbVie lost Humira exclusivity to biosimilars and had to replace that revenue with newer drugs. J&J spun off its consumer division in 2023, which creates a real comparability problem across years. Putting these four side by side produces comparisons that are actually worth analyzing.
 
-Setup
+## Setup
 
 You need Python 3.10 or higher and a free Groq API key from https://console.groq.com.
 
 ```bash
-git clone <repo> && cd CustomerInsight.AI
+git clone https://github.com/MonishBajaj/AI-Projects.git
+cd AI-Projects/CustomerInsight.AI
 python3 -m venv .venv
 source .venv/bin/activate
 pip install -r requirements.txt
@@ -29,7 +30,7 @@ Start the app:
 streamlit run app.py
 ```
 
-Building the Pipeline
+## Building the Pipeline
 
 On first run, go to the Pipeline tab and run these steps for each ticker: Download filing, Parse document, Build embeddings. Each company takes about 2 to 3 minutes. The embedding model downloads once at roughly 90MB and runs locally after that.
 
@@ -55,7 +56,7 @@ To run the evaluation suite:
 python eval.py
 ```
 
-Design Decisions
+## Design Decisions
 
 **Table extraction uses BeautifulSoup, not regex.** SEC 10-K filings are HTML documents with many tables. Regex on raw text finds the wrong number because the label "revenues" appears in footnotes, segment breakdowns, and risk factors well before the consolidated income statement row. BeautifulSoup parses the DOM so we can match row labels against specific table cells.
 
@@ -65,7 +66,7 @@ Design Decisions
 
 **The system refuses unanswerable questions.** When retrieved context does not support an answer, the system returns an INSUFFICIENT_DATA response rather than generating a plausible-sounding number. This was a deliberate choice because a wrong number is worse than no number.
 
-Document Sources
+## Document Sources
 
 All filings come from the SEC EDGAR public API. No authentication required.
 
@@ -78,7 +79,7 @@ All filings come from the SEC EDGAR public API. No authentication required.
 
 EDGAR submissions endpoint: `https://data.sec.gov/submissions/CIK{cik}.json`
 
-Project Structure
+## Project Structure
 
 ```
 ├── app.py              # Streamlit UI with four tabs
