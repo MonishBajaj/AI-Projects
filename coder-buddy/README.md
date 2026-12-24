@@ -32,3 +32,9 @@ Enter a project prompt when asked. The generated files go into [`generated_proje
 - Create a to-do list application with HTML, CSS, and JavaScript.
 - Create a simple calculator web application.
 - Create a simple blog API in FastAPI with a SQLite database.
+
+## Example screenshot
+
+![Running to-do list from the checked-in CodBud example](../docs/screenshots/codbud-todo.jpg)
+
+This is the browser output of the checked-in to-do example.
